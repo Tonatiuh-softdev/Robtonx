@@ -356,16 +356,63 @@ ul {
   background: var(--chip-bg);
 }
 
-.pill-primary {
+/* official brand colours */
+.brand {
   border-color: transparent;
-  background: var(--blue);
   color: #fff;
-  box-shadow: 0 10px 28px -12px rgba(77, 124, 254, 0.9);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pill-primary:hover {
+.brand:hover {
   border-color: transparent;
-  background: #5D89FF;
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.brand-gmail {
+  background: #D93025;
+  box-shadow: 0 10px 26px -14px rgba(217, 48, 37, 0.9);
+}
+
+.brand-gmail:hover {
+  background: #D93025;
+}
+
+.brand-github {
+  background: #24292F;
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="dark"] .brand-github {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.brand-github:hover {
+  background: #24292F;
+}
+
+.brand-linkedin {
+  background: #0A66C2;
+  box-shadow: 0 10px 26px -14px rgba(10, 102, 194, 0.9);
+}
+
+.brand-linkedin:hover {
+  background: #0A66C2;
+}
+
+.brand-instagram {
+  background: linear-gradient(45deg, #F58529 0%, #DD2A7B 38%, #8134AF 72%, #515BD4 100%);
+  box-shadow: 0 10px 26px -14px rgba(221, 42, 123, 0.9);
+}
+
+.brand-instagram:hover {
+  background: linear-gradient(45deg, #F58529 0%, #DD2A7B 38%, #8134AF 72%, #515BD4 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover {
+    transform: none;
+  }
 }
 
 /* ---------- cv rows ---------- */
@@ -404,17 +451,11 @@ ul {
 
 .skills {
   display: grid;
-  gap: 1.25rem;
-}
-
-.skill-group {
-  display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.5rem 1.5rem;
+  gap: 1.5rem;
 }
 
 .skill-group h3 {
+  margin-bottom: 0.65rem;
   color: var(--muted);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -427,13 +468,29 @@ ul {
 }
 
 .chips li {
-  padding: 0.3rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.35rem;
   border: 1px solid var(--chip-line);
   border-radius: 999px;
   background: var(--chip-bg);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.4;
+}
+
+.chip-icon {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.35rem;
+}
+
+/* each logo has a dark and a light version; show the one that matches the theme */
+[data-theme="dark"] .chip-icon[data-variant="light"],
+[data-theme="light"] .chip-icon[data-variant="dark"] {
+  display: none;
 }
 
 /* education + projects */
@@ -558,9 +615,6 @@ ul {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .skill-group {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 30rem) {
